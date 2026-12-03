@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A calm, colorful to-do list with deadlines, priorities, and progress at a glance."
+    />
+    <meta name="theme-color" content="#f6f3fb" />
+    <title>Smart To-Do List | Daymark</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="shell topbar-inner">
+        <a class="brand" href="#top" aria-label="Daymark home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="5.25" y="7.25" width="21.5" height="19.5" rx="4.25" stroke="currentColor" stroke-width="1.7" />
+              <path d="M10.5 4.75v5M21.5 4.75v5M5.75 13h20.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" />
+              <path d="m12.25 19 2.45 2.45 5.2-5.2" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+            </svg>
+          </span>
+          <span class="brand-name">daymark</span>
+        </a>
+
+        <p class="header-note">A calmer way to keep moving</p>
+
+        <div class="current-day">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="6.75" stroke="currentColor" stroke-width="1.5" />
+            <path d="M10 6v4.25l2.8 1.65" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" />
+          </svg>
+          <time id="currentDate"></time>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell" id="top">
+      <section class="welcome" aria-labelledby="welcomeTitle">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR DAY, IN FOCUS</p>
+          <h1 id="welcomeTitle">Small steps,<br /><span>big progress.</span></h1>
+          <p class="welcome-text">
+            A little more clarity for everything you want to get done. Start with one task and let the rest follow.
+          </p>
+          <button class="text-link" type="button" id="jumpToTask">
+            <span>Make a little plan</span>
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+            </svg>
+          </button>
+        </div>
+
+        <aside class="focus-note" aria-label="A reminder to take things one step at a time">
+          <div class="note-icon" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <path d="M18 5v4m0 18v4M5 18h4m18 0h4M8.8 8.8l2.85 2.85m12.7 12.7 2.85 2.85m0-18.4-2.85 2.85m-12.7 12.7L8.8 27.2" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" />
+              <circle cx="18" cy="18" r="6.1" stroke="currentColor" stroke-width="1.6" />
+              <path d="m15.4 18.2 1.7 1.65 3.6-3.85" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" />
+            </svg>
+          </div>
+          <div>
+            <p class="note-caption">A NOTE FOR TODAY</p>
+            <p class="note-title">One thing at a time.</p>
+            <p class="note-copy">Little wins still move you forward.</p>
+          </div>
+          <span class="note-spark" aria-hidden="true">✳</span>
+        </aside>
+      </section>
+
+      <section class="dashboard" aria-label="Task overview">
+        <article class="stat-card">
+          <div class="stat-topline">
+            <span class="stat-icon stat-icon--purple" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M8 5.5h11.5M8 12h11.5M8 18.5h11.5M4.5 5.5h.02M4.5 12h.02M4.5 18.5h.02" stroke="currentColor" stroke-linecap="round" stroke-width="2" /></svg>
+            </span>
+            <span class="stat-kicker">ON YOUR LIST</span>
+          </div>
+          <strong class="stat-number" id="totalCount">0</strong>
+          <span class="stat-label">Total tasks</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-topline">
+            <span class="stat-icon stat-icon--green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7" /><path d="m8.5 12.3 2.25 2.25 4.8-5.1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" /></svg>
+            </span>
+            <span class="stat-kicker">ALREADY DONE</span>
+          </div>
+          <strong class="stat-number" id="completedCount">0</strong>
+          <span class="stat-label">Completed</span>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-topline">
+            <span class="stat-icon stat-icon--coral" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7" /><path d="M12 8.2v4.25l2.75 1.8" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" /></svg>
+            </span>
+            <span class="stat-kicker">UP NEXT</span>
+          </div>
+          <strong class="stat-number" id="pendingCount">0</strong>
+          <span class="stat-label">Still to do</span>
+        </article>
+
+        <article class="stat-card stat-card--progress">
+          <div class="stat-topline">
+            <span class="stat-icon stat-icon--blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5.25 17.75V12m6.75 5.75V6.25m6.75 11.5v-8" stroke="currentColor" stroke-linecap="round" stroke-width="2" /></svg>
+            </span>
+            <span class="stat-kicker">YOUR MOMENTUM</span>
+          </div>
+          <div class="progress-number-row">
+            <strong class="stat-number" id="completionPercent">0%</strong>
+            <span class="progress-hint" id="progressHint">Keep going</span>
+          </div>
+          <div
+            class="progress-track"
+            role="progressbar"
+            aria-label="Task completion"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="progressBar"
+          >
+            <span class="progress-fill" id="progressFill"></span>
+          </div>
+        </article>
+      </section>
+
+      <div class="workspace">
+        <section class="add-panel" aria-labelledby="addHeading">
+          <div class="panel-heading">
+            <div class="panel-heading-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 5.25v13.5M5.25 12h13.5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
+            </div>
+            <div>
+              <p class="section-overline">GET IT OUT OF YOUR HEAD</p>
+              <h2 id="addHeading">Add a task</h2>
+            </div>
+          </div>
+
+          <form id="taskForm" class="task-form">
+            <div class="field">
+              <label for="taskInput">What would you like to do?</label>
+              <input
+                id="taskInput"
+                name="task"
+                type="text"
+                placeholder="e.g. Finish the project outline"
+                maxlength="160"
+                autocomplete="off"
+                required
+              />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="taskCategory">Category</label>
+                <select id="taskCategory" name="category">
+                  <option value="personal">Personal</option>
+                  <option value="college">College</option>
+                  <option value="work">Work</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="taskPriority">Priority</label>
+                <select id="taskPriority" name="priority">
+                  <option value="high">High</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="low">Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="taskDeadline">Deadline <span class="optional">OPTIONAL</span></label>
+              <input id="taskDeadline" name="deadline" type="datetime-local" />
+            </div>
+
+            <button class="primary-button" type="submit">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M10 4v12m-6-6h12" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
+              Add to my list
+            </button>
+          </form>
+          <p class="form-hint">Press <kbd>Enter</kbd> to add a task</p>
+        </section>
+
+        <section class="task-area" aria-labelledby="tasksHeading">
+          <div class="task-area-heading">
+            <div>
+              <p class="section-overline">ONE THING AT A TIME</p>
+              <div class="task-title-line">
+                <h2 id="tasksHeading">Your tasks</h2>
+                <span class="list-count" id="visibleTaskCount">0</span>
+              </div>
+            </div>
+            <button class="clear-button" id="clearCompleted" type="button" hidden>
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4.5 6h11m-9.5 0 .6 9.5h7.8L15 6m-6.25 0V4.5h2.5V6m-1.25 3v3.75m-2.25-3.75v3.75m4.5-3.75v3.75" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.35" /></svg>
+              Clear done
+            </button>
+          </div>
+
+          <label class="search-box" for="searchInput">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.5" /><path d="m13.25 13.25 3.25 3.25" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" /></svg>
+            <span class="sr-only">Search tasks by name</span>
+            <input id="searchInput" type="search" placeholder="Find a task..." autocomplete="off" />
+            <kbd>/</kbd>
+          </label>
+
+          <div class="filter-row" role="group" aria-label="Filter tasks">
+            <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All tasks</button>
+            <button class="filter-button" type="button" data-filter="pending" aria-pressed="false">To do</button>
+            <button class="filter-button" type="button" data-filter="completed" aria-pressed="false">Completed</button>
+            <button class="filter-button" type="button" data-filter="high" aria-pressed="false">High priority</button>
+          </div>
+
+          <div class="task-list" id="taskList" aria-live="polite" aria-relevant="additions removals text" aria-busy="false"></div>
+
+          <section class="all-done" id="allDoneMessage" hidden>
+            <span class="done-stamp" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none"><path d="M16 5.5v3.75m0 13.5v3.75M5.5 16h3.75m13.5 0h3.75M8.6 8.6l2.65 2.65m9.5 9.5 2.65 2.65m0-14.8-2.65 2.65m-9.5 9.5L8.6 23.4" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/><path d="m12 16.3 2.65 2.65 5.35-5.7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></svg>
+            </span>
+            <p class="done-title">Look at you, getting things done!</p>
+            <p class="done-copy">Every task on your list is complete. Enjoy this moment.</p>
+          </section>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer-inner">
+        <span class="footer-brand">daymark<span class="footer-mark">.</span></span>
+        <p>Stay Organized. Stay Productive.</p>
+        <span class="footer-note">MADE FOR YOUR MOMENTUM</span>
+      </div>
+    </footer>
+
+    <dialog class="dialog" id="editDialog" aria-labelledby="editDialogTitle">
+      <form class="dialog-form" id="editForm">
+        <div class="dialog-heading">
+          <div>
+            <p class="section-overline">MAKE IT YOURS</p>
+            <h2 id="editDialogTitle">Edit task</h2>
+          </div>
+          <button class="dialog-close" id="closeEditDialog" type="button" aria-label="Close edit dialog">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" /></svg>
+          </button>
+        </div>
+        <input id="editTaskId" type="hidden" />
+        <div class="field">
+          <label for="editTaskInput">Task name</label>
+          <input id="editTaskInput" type="text" maxlength="160" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="editTaskCategory">Category</label>
+            <select id="editTaskCategory">
+              <option value="personal">Personal</option>
+              <option value="college">College</option>
+              <option value="work">Work</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="editTaskPriority">Priority</label>
+            <select id="editTaskPriority">
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="editTaskDeadline">Deadline <span class="optional">OPTIONAL</span></label>
+          <input id="editTaskDeadline" type="datetime-local" />
+        </div>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancelEdit" type="button">Cancel</button>
+          <button class="primary-button" type="submit">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="dialog confirm-dialog" id="confirmationDialog" aria-labelledby="confirmationTitle" aria-describedby="confirmationMessage">
+      <div class="dialog-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="section-overline">A QUICK CHECK</p>
+            <h2 id="confirmationTitle">Remove this task?</h2>
+          </div>
+          <button class="dialog-close" id="closeConfirmation" type="button" aria-label="Close confirmation dialog">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" /></svg>
+          </button>
+        </div>
+        <p class="confirm-copy" id="confirmationMessage">This task will be removed from your list.</p>
+        <div class="dialog-actions">
+          <button class="secondary-button" id="cancelConfirmation" type="button">Keep it</button>
+          <button class="danger-button" id="confirmAction" type="button">Remove task</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
